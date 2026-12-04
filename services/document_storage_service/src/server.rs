@@ -3247,6 +3247,9 @@ async fn run_server() -> anyhow::Result<()> {
         github_pull_request_changes_state,
         foreign_entity_state,
         db: db.clone(),
+        pins: pins::domain::service::PinService::new(
+            pins::outbound::pg_pin_repo::PgPinRepository::new(db.clone()),
+        ),
         readonly_db: readonly_pool::ReadOnlyPool(readonly_db.clone()),
         redis_client: redis_sha_client,
         s3_client: s3,

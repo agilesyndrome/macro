@@ -358,3 +358,5 @@ by `(review_id, user_id)` for staged Notion data sources. Keep those literal
 predicates aligned with the import query. Entering/leaving that subset maintains
 one extra index entry; metadata is absent from the predicate so ordinary plan
 metadata updates can remain HOT. The general review index still serves page rows.
+
+Legacy user pin CRUD now belongs to `crates/pins`; entity-deletion transactions retain their atomic pin cleanup.

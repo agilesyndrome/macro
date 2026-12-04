@@ -51,8 +51,7 @@ pub async fn add_pin_handler(
         AuthorizationService,
     >,
 ) -> impl IntoResponse {
-    match macro_db_client::pins::upsert_pin(
-        ctx.db.clone(),
+    match ctx.pins.upsert_pin(
         user.authorization.user.macro_user_id.as_ref(),
         pinned_item_id.as_str(),
         pin_type.pin_type.as_str(),

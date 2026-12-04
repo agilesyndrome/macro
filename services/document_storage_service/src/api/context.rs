@@ -1055,6 +1055,7 @@ pub(crate) struct ApiContext {
         passwords::inbound::agent_router::AgentRouterState<AuthorizationService>,
     pub dictation_state: DssDictationState,
     pub db: PgPool,
+    pub pins: pins::domain::service::PinService<pins::outbound::pg_pin_repo::PgPinRepository>,
     pub readonly_db: ReadOnlyPool,
     pub redis_client: Arc<Redis>,
     pub s3_client: Arc<S3>,

@@ -205,6 +205,7 @@ macro_axum_utils = { path = "../../crates/macro_axum_utils" }
 macro_config = { path = "../../crates/macro_config" }
 macro_cors = { path = "../../crates/macro_cors" }
 macro_db_client = { path = "../../crates/macro_db_client" }
+pins = { path = "../../crates/pins", features = ["postgres"] }
 macro_entrypoint = { path = "../../crates/macro_entrypoint" }
 macro_env = { path = "../../crates/macro_env" }
 macro_env_var = { path = "../../crates/macro_env_var" }
