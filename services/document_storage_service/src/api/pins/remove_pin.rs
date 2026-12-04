@@ -39,8 +39,7 @@ pub async fn remove_pin_handler(
     Path(Params { pinned_item_id }): Path<Params>,
     Json(req): Json<PinRequest>,
 ) -> impl IntoResponse {
-    match macro_db_client::pins::remove_pin(
-        ctx.db.clone(),
+    match ctx.pins.remove_pin(
         user.authorization.user.macro_user_id.as_ref(),
         pinned_item_id.as_str(),
         req.pin_type.as_str(),

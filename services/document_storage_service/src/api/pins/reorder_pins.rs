@@ -27,10 +27,15 @@ pub async fn reorder_pins_handler(
     user: MacroAuthorizationExtractor<AuthorizationService, UserOrInternal>,
     extract::Json(req): extract::Json<Vec<ReorderPinRequest>>,
 ) -> impl IntoResponse {
-    match macro_db_client::pins::reorder_pins(
-        ctx.db.clone(),
+    match ctx.pins.reorder_pins(
         user.authorization.user.macro_user_id.as_ref(),
-        req,
+        req.into_iter()
+            .map(|pin| pins::domain::models::PinOrder {
+                pinned_item_id: pin.pinned_item_id,
+                pinned_item_type: pin.pinned_item_type,
+                pin_index: pin.pin_index,
+            })
+            .collect(),
     )
     .await
     {

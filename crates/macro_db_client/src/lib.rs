@@ -27,7 +27,6 @@ pub mod macro_user_email_verification;
 pub mod macro_user_links;
 pub mod notification;
 pub mod organization;
-pub mod pins;
 pub mod projects;
 pub mod recents;
 pub mod share_on_mention;

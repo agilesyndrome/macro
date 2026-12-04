@@ -7361,6 +7361,7 @@ dependencies = [
  "password_events",
  "password_realtime",
  "passwords",
+ "pins",
  "project_templates",
  "projects",
  "properties",
@@ -16796,6 +16797,19 @@ dependencies = [
  "rustls",
  "thiserror 2.0.18",
  "workspace-hack",
+]
+
+[[package]]
+name = "pins"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "document_sub_type",
+ "sqlx",
+ "system_properties",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
